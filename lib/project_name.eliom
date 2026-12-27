@@ -111,6 +111,7 @@ module%shared Demo_carousel1 = Demo_carousel1
 module%shared Demo_carousel2 = Demo_carousel2
 module%shared Demo_carousel3 = Demo_carousel3
 module%shared Demo_i18n = Demo_i18n
+module%shared Demo_infinitescroll = Demo_infinitescroll
 module%shared Demo_links = Demo_links
 module%shared Demo_notif = Demo_notif
 module%shared Demo_pagetransition = Demo_pagetransition

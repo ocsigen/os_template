@@ -124,6 +124,12 @@ let%server demo_pulltorefresh =
 
 let%client demo_pulltorefresh = ~%demo_pulltorefresh
 
+let%server demo_infinitescroll =
+  Eliom.Service.create ~path:(Eliom.Service.Path ["demo-infinitescroll"])
+    ~meth:(Eliom.Service.Get Eliom.Parameter.unit) ()
+
+let%client demo_infinitescroll = ~%demo_infinitescroll
+
 let%server demo_cache =
   Eliom.Service.create ~path:(Eliom.Service.Path ["demo-cache"])
     ~meth:(Eliom.Service.Get Eliom.Parameter.unit) ()

@@ -21,6 +21,8 @@ let%shared demos =
   ; (fun () -> [%i18n Demo.S.notification]), Demo_services.demo_notif
   ; (fun () -> [%i18n Demo.S.reactive_programming]), Demo_services.demo_react
   ; (fun () -> [%i18n Demo.S.pull_to_refresh]), Demo_services.demo_pulltorefresh
+  ; ( (fun () -> [%i18n Demo.S.infinite_scroll])
+    , Demo_services.demo_infinitescroll )
   ; (fun () -> [%i18n Demo.S.cache]), Demo_services.demo_cache
   ; (fun () -> [%i18n Demo.S.pagetransition]), Demo_services.demo_pagetransition
   ]
