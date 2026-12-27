@@ -142,6 +142,12 @@ let%server demo_forms =
 
 let%client demo_forms = ~%demo_forms
 
+let%server demo_autocomplete =
+  Eliom.Service.create ~path:(Eliom.Service.Path ["demo-autocomplete"])
+    ~meth:(Eliom.Service.Get Eliom.Parameter.unit) ()
+
+let%client demo_autocomplete = ~%demo_autocomplete
+
 let%server detail_page =
   Eliom.Service.create
     ~path:(Eliom.Service.Path ["demo-page-transition"; "detail"; ""])

@@ -97,7 +97,8 @@ SHAREDIR_OT_CSS       := $(SHAREDIR)/ocsigen-toolkit/css
 # The order is important because it will be used when concatenating all CSS files
 # if SASS is deactivated.
 # These files are copied with every run of make so they must not be modified.
-EXTERNAL_CSS_FILES    := $(SHAREDIR_OT_CSS)/ot_buttons.css \
+EXTERNAL_CSS_FILES    := $(SHAREDIR_OT_CSS)/ot_autocomplete.css \
+                         $(SHAREDIR_OT_CSS)/ot_buttons.css \
                          $(SHAREDIR_OT_CSS)/ot_carousel.css \
                          $(SHAREDIR_OT_CSS)/ot_sticky.css \
                          $(SHAREDIR_OT_CSS)/ot_datetime.css \
