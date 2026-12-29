@@ -1,5 +1,10 @@
 allows_get_information_currently_connected_user	provides information about the currently connected user (server or client side).	vous autorise à obtenir les information de l'utilisateur courant connecté (côté serveur ou côté client).
 always_get_current_user_using_module	Always get the current user id using module	Récupérez toujours l'ID de l'utilisateur courant en utilisant le module
+autocomplete	Autocompletion	Autocomplétion
+autocomplete_1	This input suggests values while you are typing. The client asks the server for them, with an RPC.	Ce champ propose des valeurs pendant la saisie. Le client les demande au serveur, par un RPC.
+autocomplete_2	Type the beginning of the name of a city, for example "b", and choose one with the mouse or with the arrow keys.	Tapez le début du nom d'une ville, par exemple « b », et choisissez-en une avec la souris ou avec les flèches du clavier.
+autocomplete_3	You can also choose several values, here at most three.	On peut aussi choisir plusieurs valeurs, ici trois au plus.
+autocomplete_placeholder	City	Ville
 cache	Cache	Cache
 cache_1	Caching the data	Mise en cache des données
 cache_2	Module {{eliom_cscache}} implements a cache of data that is designed for Eliom's client-server programming model. It permits saving a client-side copy of the data. Have a look at the module {{os_user_proxy}} to see how it works (and use this module for getting information about Ocsigen Start's users).	Le module {{eliom_cscache}} implémente un cache de données construit pour le modèle client-serveur d'Eliom. Il permet de sauvegarder une copie des données du client. Jetez un oeil au module {{os_user_proxy}} pour comprendre son fonctionnement (et utilisez ce module pour obtenir des informations sur les utilisateurs d'Ocsigen Start).

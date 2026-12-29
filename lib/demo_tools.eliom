@@ -11,6 +11,7 @@ let%shared demos =
   ; ( (fun () -> [%i18n Demo.S.internationalization ~capitalize:true])
     , Demo_services.demo_i18n )
   ; (fun () -> [%i18n Demo.S.form_widgets]), Demo_services.demo_forms
+  ; (fun () -> [%i18n Demo.S.autocomplete]), Demo_services.demo_autocomplete
   ; (fun () -> [%i18n Demo.S.tips]), Demo_services.demo_tips
   ; (fun () -> [%i18n Demo.S.carousel_1]), Demo_services.demo_carousel1
   ; (fun () -> [%i18n Demo.S.carousel_2]), Demo_services.demo_carousel2

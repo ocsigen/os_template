@@ -104,6 +104,7 @@ let%server _ =
    linked-in. *)
 
 module%shared Demo = Demo
+module%shared Demo_autocomplete = Demo_autocomplete
 module%shared Demo_cache = Demo_cache
 module%shared Demo_calendar = Demo_calendar
 module%shared Demo_forms = Demo_forms
