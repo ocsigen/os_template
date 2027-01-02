@@ -66,10 +66,10 @@ test.opt:: opt | $(addprefix $(TEST_PREFIX),$(DIST_DIRS)) staticfiles
 
 test.static.byte: static.byte | $(addprefix $(TEST_PREFIX),$(DIST_DIRS)) staticfiles
 	@echo "==== The website is available at http://localhost:$(TEST_PORT) ===="
-	dune exec app/main/main.bc
+	PORT=$(TEST_PORT) dune exec app/main/main.bc
 test.static.opt: static.opt | $(addprefix $(TEST_PREFIX),$(DIST_DIRS)) staticfiles
 	@echo "==== The website is available at http://localhost:$(TEST_PORT) ===="
-	dune exec app/main/main.exe
+	PORT=$(TEST_PORT) dune exec app/main/main.exe
 
 $(addprefix $(TEST_PREFIX), $(DIST_DIRS)):
 	mkdir -p $@
@@ -139,7 +139,7 @@ run.opt:
 run.static:
 	@echo "==== Running static executable ===="
 	@echo "==== The website is available at http://localhost:$(PORT) ===="
-	${PROJECT_NAME}
+	PORT=$(PORT) ${PROJECT_NAME}
 
 ##----------------------------------------------------------------------
 

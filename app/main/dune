@@ -3,4 +3,4 @@
  (name main)
  (package project_name)
  (modes byte native)
- (libraries eliom.server ocsigenserver.ext.staticmod project_name))
+ (libraries eliom.server ocsigenserver.ext.staticmod uri project_name))

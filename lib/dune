@@ -77,7 +77,7 @@
      -e
      "s/%%PGDATABASE%%/%{env:PGDATABASE=project_name}/"
      -e
-     "s/%%PGHOST%%/%{env:PGHOST=localhost}/"
+     "s|%%PGHOST%%|%{env:PGHOST=localhost}|"
      -e
      "s/%%PGUSER%%/%{env:PGUSER=}/"
      -e
