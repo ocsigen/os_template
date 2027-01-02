@@ -2,37 +2,53 @@
    configuration file. With the ocsigenserver command, this information
    comes from project_name.conf instead.
 *)
+
+(* An empty variable has its default value. *)
+let%server getenv name ~default =
+  match Sys.getenv_opt name with None | Some "" -> default | Some v -> v
+
 let%server set_static_config () =
   if not (Ocsigen.Config.has_configuration_file ())
   then begin
-    Ocsigen.Config.set_ports [`All, 8080];
-    Ocsigen.Config.set_veryverbose ();
-    Ocsigen.Config.set_debugmode true;
+    (* PUBLIC_URL is set in production: see app/main/main.ml. *)
+    if getenv "PUBLIC_URL" ~default:"" = ""
+    then begin
+      Ocsigen.Config.set_veryverbose ();
+      Ocsigen.Config.set_debugmode true
+    end;
     Ocsigen.Config.set_logdir "local/var/log/project_name";
     Ocsigen.Config.set_uploaddir (Some "/tmp");
-    (* The absolute links take the host name of the request. In production,
-       behind a reverse proxy or when the application sends links by email,
-       as the activation links of Ocsigen Start, call
-       [Ocsigen.Config.set_usedefaulthostname true] here, and give the public
-       host name, port and protocol to [Ocsigen.Server.host] in
-       app/main/main.ml ([~default_hostname], [~default_httpport],
-       [~default_protocol_is_https]): the links then use them, rather than
-       the Host header of the request, which a client can forge. *)
     Ocsigen.Config.set_command_pipe "local/var/run/project_name-cmd";
     Ocsigen.Config.set_default_charset (Some "utf-8");
-    Ocsipersist_settings.set_host "%%PGHOST%%";
-    Ocsipersist_settings.set_port %%PGPORT%%;
+    (* The usual variables of PostgreSQL. PGHOST is a host name, or the
+       directory of a Unix domain socket. The default values are those of the
+       compilation. *)
+    let host = getenv "PGHOST" ~default:"%%PGHOST%%" in
+    let port =
+      let s = getenv "PGPORT" ~default:"%%PGPORT%%" in
+      match int_of_string_opt s with
+      | Some port -> port
+      | None -> failwith ("PGPORT: invalid value: " ^ s)
+    in
+    let user = getenv "PGUSER" ~default:"%%PGUSER%%" in
+    let password = getenv "PGPASSWORD" ~default:"%%PGPASSWORD%%" in
+    let database = getenv "PGDATABASE" ~default:"%%PGDATABASE%%" in
+    Ocsipersist_settings.set_host host;
+    Ocsipersist_settings.set_port port;
+    if user <> "" then Ocsipersist_settings.set_user user;
+    Ocsipersist_settings.set_password password;
     Ocsipersist_settings.set_database "ocsipersist_project_name";
     Ocsipersist.init ();
-    Project_name_config.os_db_database := Some "%%PGDATABASE%%";
-    Project_name_config.os_db_host := Some "%%PGHOST%%";
-    Project_name_config.os_db_user :=
-      (let u = "%%PGUSER%%" in if u = "" then None else Some u);
-    Project_name_config.os_db_password := Some "%%PGPASSWORD%%";
-    Project_name_config.os_db_port := Some %%PGPORT%%;
+    Project_name_config.os_db_database := Some database;
+    Project_name_config.os_db_host := Some host;
+    Project_name_config.os_db_user := if user = "" then None else Some user;
+    Project_name_config.os_db_password := Some password;
+    Project_name_config.os_db_port := Some port;
     Project_name_config.app_name := 
       Filename.chop_suffix
         (Unix.readlink "local/var/www/project_name/project_name.js") ".js" ;
+    Project_name_config.avatar_dir :=
+      ["local"; "var"; "www"; "project_name"; "avatars"];
     Project_name_config.css_name :=
       Unix.readlink "local/var/www/project_name/css/project_name.css";
     (* As <wasm> in the configuration file: the page loads the WASM version

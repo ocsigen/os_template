@@ -169,6 +169,33 @@ make run.byte (or run.opt)
 make run.static
 ```
 
+In production, start your own executable directly rather than with `make`,
+which uses the values of `Makefile.options`. It reads these environment
+variables:
+
+- `PORT`: the port to listen on (8080 by default).
+- `ADDRESS`: the IP address to listen on (all the IPv4 ones by default). Behind
+  a reverse proxy on the same machine, use `127.0.0.1`.
+- `PUBLIC_URL`: the address of the application for its users, such as
+  `https://example.org/app`. It is used for the absolute links, and turns off
+  the debug mode. If it has a path, the application is served under this path:
+  a reverse proxy must not remove it.
+- `PGHOST` (a host name, or the directory of a Unix domain socket), `PGPORT`,
+  `PGUSER`, `PGPASSWORD` and `PGDATABASE`: the database. By default, the values
+  are those of the compilation. Ocsipersist uses the same server, with the
+  database `ocsipersist_project_name`.
+
+The program uses the files of `local/`, from the directory where it is
+started. To install it on another machine, copy the executable and
+`local/var/www/project_name/` (filled by `make test.static.opt`) with its
+symbolic links, for example with `tar`. Then create the other directories:
+```Shell
+mkdir -p local/var/log/project_name local/var/run
+```
+If the opam switch of the compilation is not on this machine, also set
+`OCAMLFIND_CONF=/dev/null`: Ocsigen Server does not start without a
+configuration file of findlib.
+
 If you want to use a global install, update PREFIX in `Makefile.options`
 and run make ```install``` as root. If OCaml/Eliom is not installed
 globally, you will need to re-export some environment variables to make
