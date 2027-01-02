@@ -58,18 +58,20 @@ let%shared page () =
   let carousel, pos, _swipe_pos =
     Ot.Carousel.wheel
       ~a:[a_class ["demo-carousel3"]]
-      ~update ~vertical:true ~inertia:1. ~position:10 ~transition_duration:3.
-      ~face_size:25 carousel_content
+      ~update ~vertical:true ~loop:true ~inertia:1. ~position:10
+      ~transition_duration:3. ~face_size:25 carousel_content
   in
   Lwt.return
     [ h1 [%i18n Demo.carousel_wheel]
     ; p [%i18n Demo.carousel_third_example_1]
     ; carousel
     ; div
-        [ Ot.Carousel.previous ~a:[a_class ["demo-prev"]] ~change ~pos []
+        [ Ot.Carousel.previous
+            ~a:[a_class ["demo-prev"]]
+            ~change ~loop:true ~pos []
         ; Ot.Carousel.next
             ~a:[a_class ["demo-next"]]
-            ~change ~pos
+            ~change ~loop:true ~pos
             ~vis_elts:(Eliom.Shared.React.S.const 1)
             ~length []
         ]
