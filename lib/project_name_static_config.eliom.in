@@ -33,6 +33,8 @@ let%server set_static_config () =
     Project_name_config.app_name := 
       Filename.chop_suffix
         (Unix.readlink "local/var/www/project_name/project_name.js") ".js" ;
+    Project_name_config.avatar_dir :=
+      ["local"; "var"; "www"; "project_name"; "avatars"];
     Project_name_config.css_name :=
       Unix.readlink "local/var/www/project_name/css/project_name.css";
     (* As <wasm> in the configuration file: the page loads the WASM version
